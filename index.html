@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staynest - Your Home Away From Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom pastel green theme for Tailwind */
+        .bg-pastel-green-50 { background-color: #F0FFF4; }
+        .bg-pastel-green-100 { background-color: #D9F9E1; }
+        .bg-pastel-green-500 { background-color: #68D391; }
+        .bg-pastel-green-600 { background-color: #48BB78; }
+        .bg-pastel-green-700 { background-color: #38A169; }
+        .text-pastel-green-700 { color: #38A169; }
+        .text-pastel-green-800 { color: #2F855A; }
+        .border-pastel-green-500 { border-color: #68D391; }
+        .ring-pastel-green-500 { --tw-ring-color: #68D391; }
+        .hover\:bg-pastel-green-700:hover { background-color: #38A169; }
+        .hover\:text-pastel-green-700:hover { color: #38A169; }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-2">
+                     <svg class="h-8 w-auto text-pastel-green-700" viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M84.942 37.6695C84.942 34.129 82.2599 30.9388 78.489 30.126V21.1396C78.489 17.599 75.8069 14.4089 72.036 13.5961L53.7995 9.42969C51.583 8.9168 49.2555 8.9168 47.039 9.42969L28.8025 13.5961C25.0316 14.4089 22.3495 17.599 22.3495 21.1396V30.126C18.5786 30.9388 15.8965 34.129 15.8965 37.6695V63.9213C15.8965 67.8922 18.5786 71.4214 22.3495 72.6644V78.8604C22.3495 82.401 25.0316 85.5911 28.8025 86.4039L47.039 90.5703C49.2555 91.0832 51.583 91.0832 53.7995 90.5703L72.036 86.4039C75.8069 85.5911 78.489 82.401 78.489 78.8604V72.6644C82.2599 71.4214 84.942 67.8922 84.942 63.9213V37.6695ZM50.4173 42.4089C55.0316 42.4089 58.747 46.1243 58.747 50.7386C58.747 55.3529 55.0316 59.0683 50.4173 59.0683C45.803 59.0683 42.0876 55.3529 42.0876 50.7386C42.0876 46.1243 45.803 42.4089 50.4173 42.4089Z" fill="#A8D5BA"/>
+                        <path d="M72.2907 34.7825C72.2907 30.082 68.1882 26.3152 63.149 26.3152C58.1098 26.3152 53.9495 30.1399 53.9495 34.7825V49.1994C53.9495 56.4172 59.7212 62.1889 66.939 62.1889C67.6166 62.1889 68.2363 62.1311 68.856 62.0154C69.9515 64.9659 69.216 68.2652 67.0528 70.4284C63.899 73.5822 58.8598 74.3177 54.7573 72.1545L49.43 69.4673L43.8743 72.1545C39.8297 74.3177 34.7326 73.5822 31.5788 70.4284C28.8475 67.6971 28.3911 63.8724 30.1498 60.7765C27.096 59.1651 25.1098 55.808 25.1098 51.9833V34.7825C25.1098 25.5399 32.5445 18.1052 41.7871 18.1052H59.5358C66.7536 18.1052 72.2907 23.6423 72.2907 30.8601V34.7825Z" fill="#48BB78"/>
+                        <rect x="46" y="29" width="8" height="8" rx="1" fill="white"/>
+                    </svg>
+                    <span class="text-2xl font-bold text-pastel-green-800">staynest</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-600 hover:text-pastel-green-700 transition-colors">Become a host</a>
+                    <a href="#" class="text-gray-600 hover:text-pastel-green-700 transition-colors">Help</a>
+                </nav>
+
+                <!-- Auth buttons -->
+                <div class="flex items-center space-x-4">
+                    <button class="hidden md:block px-4 py-2 text-gray-700 font-medium rounded-full hover:bg-gray-100 transition-colors">Log in</button>
+                    <button class="bg-pastel-green-600 text-white px-4 py-2 rounded-full font-medium hover:bg-pastel-green-700 transition-colors shadow-sm">
+                        Sign up
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button class="md:hidden p-2 rounded-full hover:bg-gray-100" id="mobile-menu-button">
+                        <i data-lucide="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu (hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-4 space-y-2 bg-white border-t">
+            <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-pastel-green-700 hover:bg-gray-50">Become a host</a>
+            <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-pastel-green-700 hover:bg-gray-50">Help</a>
+            <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-pastel-green-700 hover:bg-gray-50">Log in</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="relative h-[60vh] md:h-[70vh] flex items-center justify-center text-center bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1582582494705-150b043b3a58?q=80&w=2070&auto=format&fit=crop');">
+            <div class="absolute inset-0 bg-black/40"></div>
+            <div class="relative z-10 px-4">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-4 leading-tight">Find your next stay</h1>
+                <p class="text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-8">Unforgettable trips start with Staynest. Find adventures nearby or in faraway places and access unique homes, experiences, and places around the world.</p>
+                
+                <!-- Search Bar -->
+                <div class="bg-white p-2 rounded-full shadow-lg max-w-3xl mx-auto flex items-center space-x-1 md:space-x-2">
+                    <div class="flex-grow flex items-center pl-4">
+                        <i data-lucide="search" class="text-gray-400 mr-2"></i>
+                        <input type="text" placeholder="Search destinations" class="w-full focus:outline-none bg-transparent text-gray-700">
+                    </div>
+                    <div class="hidden md:flex items-center border-l pl-4">
+                         <input type="date" class="w-full focus:outline-none bg-transparent text-gray-500">
+                    </div>
+                     <div class="hidden md:flex items-center border-l pl-4">
+                         <input type="number" placeholder="Guests" min="1" class="w-20 focus:outline-none bg-transparent text-gray-500">
+                    </div>
+                    <button class="bg-pastel-green-600 text-white p-3 rounded-full hover:bg-pastel-green-700 transition-colors flex-shrink-0">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Popular Destinations -->
+        <section class="py-16 md:py-24 bg-pastel-green-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-center text-pastel-green-800 mb-12">Popular Destinations</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Destination Card -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                        <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1502602898657-3e91760c0337?q=80&w=1974&auto=format&fit=crop" alt="Paris">
+                        <div class="p-6">
+                            <h3 class="font-semibold text-xl text-gray-800">Paris, France</h3>
+                            <p class="text-gray-600 mt-1">Explore the city of love</p>
+                        </div>
+                    </div>
+                    <!-- Destination Card -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                        <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1533929736458-ca588913cde6?q=80&w=2070&auto=format&fit=crop" alt="Kyoto">
+                        <div class="p-6">
+                            <h3 class="font-semibold text-xl text-gray-800">Kyoto, Japan</h3>
+                            <p class="text-gray-600 mt-1">Immerse in ancient traditions</p>
+                        </div>
+                    </div>
+                    <!-- Destination Card -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                        <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=2070&auto=format&fit=crop" alt="New York">
+                        <div class="p-6">
+                            <h3 class="font-semibold text-xl text-gray-800">New York, USA</h3>
+                            <p class="text-gray-600 mt-1">The city that never sleeps</p>
+                        </div>
+                    </div>
+                    <!-- Destination Card -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                        <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1528228389173-038bdc38a2c2?q=80&w=1936&auto=format&fit=crop" alt="Santorini">
+                        <div class="p-6">
+                            <h3 class="font-semibold text-xl text-gray-800">Santorini, Greece</h3>
+                            <p class="text-gray-600 mt-1">Breathtaking island views</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-center text-pastel-green-800 mb-12">Why Staynest?</h2>
+                <div class="grid md:grid-cols-3 gap-12 text-center">
+                    <div class="flex flex-col items-center">
+                        <div class="bg-pastel-green-100 p-4 rounded-full mb-4">
+                            <i data-lucide="home" class="w-8 h-8 text-pastel-green-700"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Unique Stays</h3>
+                        <p class="text-gray-600">From cozy cabins to modern penthouses, find a stay that's as unique as you are.</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="bg-pastel-green-100 p-4 rounded-full mb-4">
+                           <i data-lucide="shield-check" class="w-8 h-8 text-pastel-green-700"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Trusted & Safe</h3>
+                        <p class="text-gray-600">We verify every host and offer 24/7 support to ensure your peace of mind.</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="bg-pastel-green-100 p-4 rounded-full mb-4">
+                           <i data-lucide="globe-2" class="w-8 h-8 text-pastel-green-700"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Worldwide Community</h3>
+                        <p class="text-gray-600">Join a global community of travelers and hosts, creating connections everywhere.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Host CTA -->
+        <section class="bg-pastel-green-600">
+             <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
+                    <div class="max-w-xl">
+                         <h2 class="text-4xl font-bold text-white mb-4">Become a Host</h2>
+                         <p class="text-lg text-white/90">Join our community of hosts and earn money by sharing your space. It's simple to get started and we're here to help you every step of the way.</p>
+                    </div>
+                    <a href="#" class="bg-white text-pastel-green-700 font-bold py-3 px-8 rounded-full text-lg hover:bg-gray-100 transition-colors shadow-lg flex-shrink-0">Get Started</a>
+                </div>
+             </div>
+        </section>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:underline text-gray-300">Help Center</a></li>
+                        <li><a href="#" class="hover:underline text-gray-300">Cancellation options</a></li>
+                        <li><a href="#" class="hover:underline text-gray-300">Safety information</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Community</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:underline text-gray-300">Staynest.org</a></li>
+                        <li><a href="#" class="hover:underline text-gray-300">Support local</a></li>
+                        <li><a href="#" class="hover:underline text-gray-300">Forum</a></li>
+                    </ul>
+                </div>
+                 <div>
+                    <h4 class="font-semibold mb-4">Hosting</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:underline text-gray-300">Try hosting</a></li>
+                        <li><a href="#" class="hover:underline text-gray-300">Host resources</a></li>
+                        <li><a href="#" class="hover:underline text-gray-300">Community forum</a></li>
+                    </ul>
+                </div>
+                 <div>
+                    <h4 class="font-semibold mb-4">About</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:underline text-gray-300">Newsroom</a></li>
+                        <li><a href="#" class="hover:underline text-gray-300">Careers</a></li>
+                        <li><a href="#" class="hover:underline text-gray-300">Investors</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 flex flex-col sm:flex-row justify-between items-center">
+                <p class="text-gray-400">&copy; 2025 Staynest, Inc. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 sm:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="facebook"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Staynest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom pastel green theme for Tailwind */
+        .bg-pastel-green-50 { background-color: #F0FFF4; }
+        .bg-pastel-green-100 { background-color: #D9F9E1; }
+        .bg-pastel-green-500 { background-color: #68D391; }
+        .bg-pastel-green-600 { background-color: #48BB78; }
+        .bg-pastel-green-700 { background-color: #38A169; }
+        .text-pastel-green-700 { color: #38A169; }
+        .text-pastel-green-800 { color: #2F855A; }
+        .border-pastel-green-500 { border-color: #68D391; }
+        .ring-pastel-green-500 { --tw-ring-color: #68D391; }
+        .hover\:bg-pastel-green-700:hover { background-color: #38A169; }
+        .hover\:text-pastel-green-700:hover { color: #38A169; }
+        /* Custom focus ring color */
+        .focus\:ring-pastel-green-500:focus {
+            --tw-ring-opacity: 1;
+            border-color: #68D391;
+            box-shadow: 0 0 0 2px var(--tw-ring-color);
+        }
+    </style>
+</head>
+<body class="bg-pastel-green-50">
+
+    <div class="min-h-screen flex flex-col items-center justify-center p-4">
+        <!-- Logo -->
+        <a href="#" class="flex items-center space-x-2 mb-8">
+            <svg class="h-10 w-auto text-pastel-green-700" viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+               <path fill-rule="evenodd" clip-rule="evenodd" d="M84.942 37.6695C84.942 34.129 82.2599 30.9388 78.489 30.126V21.1396C78.489 17.599 75.8069 14.4089 72.036 13.5961L53.7995 9.42969C51.583 8.9168 49.2555 8.9168 47.039 9.42969L28.8025 13.5961C25.0316 14.4089 22.3495 17.599 22.3495 21.1396V30.126C18.5786 30.9388 15.8965 34.129 15.8965 37.6695V63.9213C15.8965 67.8922 18.5786 71.4214 22.3495 72.6644V78.8604C22.3495 82.401 25.0316 85.5911 28.8025 86.4039L47.039 90.5703C49.2555 91.0832 51.583 91.0832 53.7995 90.5703L72.036 86.4039C75.8069 85.5911 78.489 82.401 78.489 78.8604V72.6644C82.2599 71.4214 84.942 67.8922 84.942 63.9213V37.6695ZM50.4173 42.4089C55.0316 42.4089 58.747 46.1243 58.747 50.7386C58.747 55.3529 55.0316 59.0683 50.4173 59.0683C45.803 59.0683 42.0876 55.3529 42.0876 50.7386C42.0876 46.1243 45.803 42.4089 50.4173 42.4089Z" fill="#A8D5BA"/>
+               <path d="M72.2907 34.7825C72.2907 30.082 68.1882 26.3152 63.149 26.3152C58.1098 26.3152 53.9495 30.1399 53.9495 34.7825V49.1994C53.9495 56.4172 59.7212 62.1889 66.939 62.1889C67.6166 62.1889 68.2363 62.1311 68.856 62.0154C69.9515 64.9659 69.216 68.2652 67.0528 70.4284C63.899 73.5822 58.8598 74.3177 54.7573 72.1545L49.43 69.4673L43.8743 72.1545C39.8297 74.3177 34.7326 73.5822 31.5788 70.4284C28.8475 67.6971 28.3911 63.8724 30.1498 60.7765C27.096 59.1651 25.1098 55.808 25.1098 51.9833V34.7825C25.1098 25.5399 32.5445 18.1052 41.7871 18.1052H59.5358C66.7536 18.1052 72.2907 23.6423 72.2907 30.8601V34.7825Z" fill="#48BB78"/>
+               <rect x="46" y="29" width="8" height="8" rx="1" fill="white"/>
+           </svg>
+           <span class="text-3xl font-bold text-pastel-green-800">staynest</span>
+        </a>
+        
+        <div class="bg-white p-8 md:p-10 rounded-2xl shadow-lg w-full max-w-md">
+
+            <!-- Login Form -->
+            <div id="login-form">
+                <h2 class="text-2xl font-bold text-center text-gray-800 mb-1">Welcome back!</h2>
+                <p class="text-center text-gray-500 mb-6">Log in to continue your journey.</p>
+                <form class="space-y-4">
+                    <div>
+                        <label for="login-email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                        <input type="email" id="login-email" name="email" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-pastel-green-500 focus:border-pastel-green-500" placeholder="you@example.com">
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <label for="login-password" class="block text-sm font-medium text-gray-700">Password</label>
+                            <a href="#" class="text-sm text-pastel-green-700 hover:underline">Forgot password?</a>
+                        </div>
+                        <input type="password" id="login-password" name="password" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-pastel-green-500 focus:border-pastel-green-500" placeholder="••••••••">
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-pastel-green-600 hover:bg-pastel-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pastel-green-500">
+                            Log In
+                        </button>
+                    </div>
+                </form>
+                 <div class="mt-6 text-center text-sm text-gray-600">
+                    <p>
+                        Don't have an account?
+                        <button id="show-signup" class="font-medium text-pastel-green-700 hover:underline">Sign up</button>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Signup Form (hidden by default) -->
+            <div id="signup-form" class="hidden">
+                 <h2 class="text-2xl font-bold text-center text-gray-800 mb-1">Create your account</h2>
+                 <p class="text-center text-gray-500 mb-6">Start your next adventure with Staynest.</p>
+                 <form class="space-y-4">
+                    <div>
+                        <label for="signup-name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                        <input type="text" id="signup-name" name="name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-pastel-green-500 focus:border-pastel-green-500" placeholder="Jane Doe">
+                    </div>
+                    <div>
+                        <label for="signup-email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                        <input type="email" id="signup-email" name="email" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-pastel-green-500 focus:border-pastel-green-500" placeholder="you@example.com">
+                    </div>
+                    <div>
+                        <label for="signup-password" class="block text-sm font-medium text-gray-700">Password</label>
+                        <input type="password" id="signup-password" name="password" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-pastel-green-500 focus:border-pastel-green-500" placeholder="••••••••">
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-pastel-green-600 hover:bg-pastel-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pastel-green-500">
+                            Create Account
+                        </button>
+                    </div>
+                 </form>
+                  <div class="mt-6 text-center text-sm text-gray-600">
+                    <p>
+                        Already have an account?
+                        <button id="show-login" class="font-medium text-pastel-green-700 hover:underline">Log in</button>
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Divider and Social Login -->
+            <div class="mt-6">
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-300"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-2 bg-white text-gray-500">Or continue with</span>
+                    </div>
+                </div>
+                <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <a href="#" class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                            <i data-lucide="google" class="w-5 h-5 mr-2"></i>
+                            Google
+                        </a>
+                    </div>
+                     <div>
+                        <a href="#" class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                            <i data-lucide="facebook" class="w-5 h-5 mr-2"></i>
+                            Facebook
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const showSignupBtn = document.getElementById('show-signup');
+        const showLoginBtn = document.getElementById('show-login');
+
+        showSignupBtn.addEventListener('click', () => {
+            loginForm.classList.add('hidden');
+            signupForm.classList.remove('hidden');
+        });
+
+        showLoginBtn.addEventListener('click', () => {
+            signupForm.classList.add('hidden');
+            loginForm.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
